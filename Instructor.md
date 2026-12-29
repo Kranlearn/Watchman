@@ -82,11 +82,8 @@ Outil léger de surveillance réseau \*\*Blue Team\*\* sous Windows, écrit en P
 
 
 
-\## Installation
 
 
 
-```powershell
 
-py -m pip install psutil plyer
 
