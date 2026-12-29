@@ -12,10 +12,6 @@ Start-Process -FilePath
 
 ### **Mode TEST**
 
-
-
-cd C:\\Users\\sieri\\Documents\\watchman
-
 python watchman.pyw
 
 
