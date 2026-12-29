@@ -1,0 +1,16 @@
+
+{
+  "interval_seconds": 5.0,
+  "allowed_cidrs": [
+    "127.0.0.0/8",
+    "10.0.0.0/8",
+    "192.168.0.0/16"
+  ],
+  "ignored_processes": [
+    "System Idle Process",
+    "svchost.exe"
+  ],
+  "sensitive_ports": [4444, 1337, 23, 3389],
+  "notifications_enabled": true,
+  "cooldown_seconds": 60
+}

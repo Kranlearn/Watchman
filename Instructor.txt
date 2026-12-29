@@ -1,0 +1,58 @@
+Arreter le process: 
+Get-Process pythonw -ErrorAction SilentlyContinue | Stop-Process -Force
+
+Relancer le process:
+Start-Process -FilePath 
+
+READ.ME
+
+# Watchman
+
+Outil léger de surveillance réseau **Blue Team** sous Windows, écrit en Python. Il détecte en temps réel les connexions actives (`ESTABLISHED`, `SYN_RECV`), identifie le processus associé, applique des règles de filtrage (IP/CIDR, ports sensibles, bruit éphémère) et journalise les événements au format texte et CSV tout en envoyant des notifications Windows ciblées.
+
+## Fonctionnalités
+
+- **Surveillance en temps réel** via `psutil` (connexions `inet` IPv4/IPv6).
+- **Identification du processus** : récupération du nom de l'exécutable et du PID (avec gestion propre des erreurs `AccessDenied` / `NoSuchProcess`).
+- **Classification par niveau de gravité** :
+  - `CRITIQUE` : ports sensibles d'administration/partage (`22`, `23`, `135`, `139`, `445`, `3389`, `5900`).
+  - `ELEVE` : état `SYN_RECV` ou ports de services/bases de données (`1433`, `3306`, `5432`, `8080`, `8443`).
+  - `MOYEN` : connexion établie depuis une IP externe non filtrée.
+  - `FAIBLE` : trafic privé/local ou bruit de navigateur connu (`chrome.exe`, `msedge.exe`, `firefox.exe`) sur des ports éphémères (`>= 49152`).
+- **Filtrage avancé** :
+  - Liste blanche d'adresses IP exactes (`IP_BLANCHES`).
+  - Liste blanche de sous-réseaux CIDR IPv4/IPv6 (`RESEAUX_BLANCHES`, via `ipaddress.ip_network`).
+  - Seuil de notification configurable (`NOTIFIER_SEUILS`).
+- **Double journalisation** :
+  - `alertes_connexions.log` : historique lisible horodaté.
+  - `alertes_connexions.csv` : export structuré (séparateur `;`, compatible Excel FR) avec `timestamp`, `niveau`, `statut`, `ip_distante`, `port_local`, `processus`, `pid`.
+
+- **Exécution discrète** : fonctionne en arrière-plan via `watchman.pyw` (`pythonw.exe`), avec démarrage automatique possible au boot de Windows.
+
+## Prérequis
+
+- Windows 10/11
+- Python 3.12+
+- Dépendances : `psutil`, `plyer`
+
+## Installation
+
+```powershell
+py -m pip install psutil plyer
+
+
+
+------------------------------------------
+pourquoi python car: Meta fournit un client Python officiel (pyw). Il permet aux  d'écrire des scripts en Python capables de communiquer directement avec le démon Watchman via des requêtes et réponses structurées (au format JSON).
+
+aussi pour son automatisation en arriere plan et aussi capable de communiquer avec le deamon via des requetes.
+
+c'est plus facile et rapide support 
+les monorepos sans ralentissement.	
+
+Wrappers = Fonctions qui envelope une autre 
+pour lui ajouter un comportement.
+
+il se sert de la bibliotheque pywatchman (via des socket et du JSON).
+
+/Fichier JSON de configuration de Watchman
